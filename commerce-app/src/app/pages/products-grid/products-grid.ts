@@ -1,10 +1,11 @@
-import { Component, computed, input, signal } from '@angular/core';
-import { Product, PRODUCTS } from './products.mappings';
-import { ProductCard } from '../../components/product-card/product-card';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatListItem, MatNavList } from '@angular/material/list';
-import { RouterLink } from '@angular/router';
 import { TitleCasePipe } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
+import { MatListItem, MatNavList } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { RouterLink } from '@angular/router';
+import { AppStore } from '../../app.store';
+import { ProductCard } from '../../components/product-card/product-card';
+import { Product } from './products.mappings';
 
 @Component({
   selector: 'app-products-grid',
@@ -13,21 +14,12 @@ import { TitleCasePipe } from '@angular/common';
   styleUrl: './products-grid.scss',
 })
 export default class ProductsGrid {
+  store = inject(AppStore);
   category = input<string>('all');
-  products = signal<Product[]>(PRODUCTS);
-  filteredProducts = computed<Product[]>(() => {
-    if (this.category() === 'all') return this.products();
 
-    return this.products().filter(
-      (p) => p.category.toLowerCase() === this.category()?.toLowerCase(),
-    );
-  });
-  categories = signal<string[]>([
-    'all',
-    ...this.products()
-      .map((p) => p.category)
-      .filter((v, i, a) => a.indexOf(v) === i),
-  ]);
+  constructor() {
+    this.store.setCategory(this.category);
+  }
 
   addToCart(product: Product) {
     console.log('Add to cart clicked for product:', product);

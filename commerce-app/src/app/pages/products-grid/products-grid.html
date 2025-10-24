@@ -3,7 +3,7 @@
     <div class="p-6">
       <h2 class="text-lg text-gray-900">Categories</h2>
       <mat-nav-list>
-        @for (cat of categories(); track cat) {
+        @for (cat of store.categories(); track cat) {
           <mat-list-item
             class="my-2"
             [activated]="cat === category()"
@@ -26,11 +26,11 @@
       {{ category() | titlecase }}
     </h1>
     <p class="text-base text-gray-600 mb-6">
-      {{ filteredProducts().length }}
-      {{ filteredProducts().length > 1 ? 'products' : 'product' }} found
+      {{ store.filteredProducts().length }}
+      {{ store.filteredProducts().length > 1 ? 'products' : 'product' }} found
     </p>
     <div class="responsive-grid">
-      @for (product of filteredProducts(); track product.id) {
+      @for (product of store.filteredProducts(); track product.id) {
         <app-product-card [product]="product" (addToCartClicked)="addToCart($event)" />
       }
     </div>
