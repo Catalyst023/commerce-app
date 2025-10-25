@@ -1,6 +1,12 @@
 <mat-toolbar class="w-full elevated py-2">
   <div class="max-w-[1200px] w-full mx-auto flex items-center justify-between">
-    Modern Store
+    <div class="flex items-center gap-2">
+      <button type="button" matIconButton (click)="store.toggleSidenav()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      Modern Store
+    </div>
 
     <app-header-actions />
   </div>

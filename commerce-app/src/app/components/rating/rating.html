@@ -1,0 +1,11 @@
+<div class="flex items-center">
+  @for (rating of [1, 2, 3, 4, 5]; track rating) {
+    <mat-icon
+      class="scale-75"
+      [ngClass]="rating <= productRating() ? '!text-yellow-400' : '!text-gray-400'"
+    >
+      star
+    </mat-icon>
+  }
+  <span class="text-gray-500">({{ productRating() }})</span>
+</div>

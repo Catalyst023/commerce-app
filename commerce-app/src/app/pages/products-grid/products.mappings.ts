@@ -20,9 +20,9 @@ export const PRODUCTS: Product[] = [
     price: 349.99,
     imageUrl:
       'https://images.unsplash.com/photo-1686500339793-446d77752da6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170',
-    rating: 4.7,
+    rating: 2,
     reviewCount: 84,
-    inStock: true,
+    inStock: false,
     category: 'kitchen',
   },
   {
@@ -45,7 +45,7 @@ export const PRODUCTS: Product[] = [
     price: 259.99,
     imageUrl:
       'https://images.unsplash.com/photo-1603433512080-cb414f2cd43f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735',
-    rating: 4.3,
+    rating: 3,
     reviewCount: 312,
     inStock: true,
     category: 'home',
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
     price: 299.0,
     imageUrl:
       'https://images.unsplash.com/photo-1730818705543-db44a62fd4f7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=765',
-    rating: 4.8,
+    rating: 5,
     reviewCount: 94,
     inStock: true,
     category: 'home',
@@ -277,7 +277,7 @@ export const PRODUCTS: Product[] = [
     description: 'Lightweight, water-resistant travel backpack with laptop compartment.',
     price: 1099.0,
     imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=600',
-    rating: 4.8,
+    rating: 1,
     reviewCount: 231,
     inStock: true,
     category: 'travel',

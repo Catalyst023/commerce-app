@@ -1,16 +1,15 @@
-import { Component, input, output } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
+import { AppStore } from '../../app.store';
 import type { Product } from '../../pages/products-grid/products.mappings';
-import { MatIcon } from '@angular/material/icon';
-import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'app-product-card',
-  imports: [MatIcon, MatButton],
+  imports: [NgClass],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
 })
 export class ProductCard {
+  store = inject(AppStore);
   product = input.required<Product>();
-
-  addToCartClicked = output<Product>();
 }

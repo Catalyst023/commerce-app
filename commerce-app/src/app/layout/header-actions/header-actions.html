@@ -1,8 +1,19 @@
 <div class="flex items center gap-2">
-  <button mat-icon-button type="button" [routerLink]="['/wishlist']">
+  <button
+    mat-icon-button
+    type="button"
+    [routerLink]="['/wishlist']"
+    [matBadge]="store.wishListCount()"
+    [matBadgeHidden]="store.wishListCount() === 0"
+  >
     <mat-icon>favorite</mat-icon>
   </button>
-  <button mat-icon-button type="button">
+  <button
+    mat-icon-button
+    type="button"
+    [matBadge]="store.cartCount()"
+    [matBadgeHidden]="store.cartCount() === 0"
+  >
     <mat-icon>shopping_cart</mat-icon>
   </button>
   <button matButton type="button">Sign In</button>
