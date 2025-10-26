@@ -15,11 +15,11 @@ export type AppState = {
   products: Product[];
   category: string;
   wishlistItems: Product[];
-  cartItems: CartItem[];
+  cartItems: ProductCartItem[];
   sidenavOpened: boolean;
 };
 
-export type CartItem = {
+export type ProductCartItem = {
   product: Product;
   quantity: number;
 };
@@ -53,6 +53,11 @@ export const AppStore = signalStore(
     cartCount: computed(() => {
       return cartItems().reduce((total, item) => total + item.quantity, 0);
     }),
+    cartSubtotal: computed(() => calculateCartSubtotal(cartItems())),
+    cartTax: computed(() => calculateCartSubtotal(cartItems()) * 0.14),
+    cartTotal: computed(
+      () => calculateCartSubtotal(cartItems()) + calculateCartSubtotal(cartItems()) * 0.14,
+    ),
   })),
   withMethods((store, toaster = inject(Toaster)) => ({
     toggleSidenav: () => {
@@ -90,7 +95,7 @@ export const AppStore = signalStore(
           return;
         }
 
-        const cartItem: CartItem = {
+        const cartItem: ProductCartItem = {
           product,
           quantity: 1,
         };
@@ -120,5 +125,41 @@ export const AppStore = signalStore(
 
       toaster.success(`Product removed from cart!`);
     },
+    increaseQuantity: (productId: string) => {
+      const updatedCartItems = produce(store.cartItems(), (draft) => {
+        const existingItem = draft.find((item) => item.product.id === productId);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        }
+      });
+
+      patchState(store, { cartItems: updatedCartItems });
+    },
+    decreaseQuantity: (productId: string) => {
+      const updatedCartItems = produce(store.cartItems(), (draft) => {
+        const existingItem = draft.find((item) => item.product.id === productId);
+        if (existingItem && existingItem.quantity > 1) {
+          existingItem.quantity -= 1;
+        }
+      });
+
+      patchState(store, { cartItems: updatedCartItems });
+    },
+  })),
+  withMethods((store, toaster = inject(Toaster)) => ({
+    addWishlistToCart: () => {
+      const wishlistItems = store.wishlistItems();
+      wishlistItems.forEach((product) => {
+        store.addToCart(product);
+      });
+
+      patchState(store, { wishlistItems: [] });
+
+      toaster.success(`All wishlist items added to cart!`);
+    },
   })),
 );
+
+function calculateCartSubtotal(cartItems: ProductCartItem[]): number {
+  return cartItems.reduce((total, item) => total + item.product.price * item.quantity, 0);
+}

@@ -11,6 +11,7 @@
   <button
     mat-icon-button
     type="button"
+    [routerLink]="['/cart']"
     [matBadge]="store.cartCount()"
     [matBadgeHidden]="store.cartCount() === 0"
   >

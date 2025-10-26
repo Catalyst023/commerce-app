@@ -1,0 +1,13 @@
+<div class="flex items-center gap-2">
+  <button
+    matIconButton
+    [disabled]="item().quantity <= 1"
+    (click)="store.decreaseQuantity(item().product.id)"
+  >
+    <mat-icon>remove</mat-icon>
+  </button>
+  <span>{{ item().quantity }}</span>
+  <button matIconButton (click)="store.increaseQuantity(item().product.id)">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>

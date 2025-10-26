@@ -9,4 +9,8 @@ export const PAGE_ROUTES: Routes = [
     path: 'wishlist',
     loadComponent: () => import('./my-wishlist/my-wishlist'),
   },
+  {
+    path: 'cart',
+    loadComponent: () => import('./my-cart/my-cart'),
+  },
 ];
