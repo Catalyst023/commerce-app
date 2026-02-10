@@ -4,8 +4,9 @@ import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AppStore } from '../../app.store';
+import { AuthStore } from '../../auth/auth.store';
 import { BackButton } from '../../components/back-button/back-button';
 import { CartItem } from '../../components/cart-item/cart-item';
 import { Empty } from '../../components/empty/empty';
@@ -28,8 +29,19 @@ import { Empty } from '../../components/empty/empty';
   styleUrl: './my-cart.scss',
 })
 export default class MyCart {
-  checkout() {
-    throw new Error('Method not implemented.');
-  }
   store = inject(AppStore);
+  authStore = inject(AuthStore);
+  private _router = inject(Router);
+
+  checkout(): void {
+    if (this.authStore.isAuthenticated()) {
+      // Proceed to checkout
+      console.log('Navigating to checkout...');
+      this._router.navigate(['/checkout']);
+    } else {
+      // Redirect to login
+      console.log('User not logged in. Redirecting to login page...');
+      this._router.navigate(['/login'], { queryParams: { returnUrl: '/checkout' } });
+    }
+  }
 }
