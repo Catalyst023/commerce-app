@@ -5,7 +5,20 @@
         <mat-icon>menu</mat-icon>
       </button>
 
-      Modern Store
+      <span class="font-bold text-xl tracking-tight mr-4">Modern Store</span>
+    </div>
+
+    <div class="flex-1 max-w-[500px] mx-4">
+      <mat-form-field appearance="outline" class="w-full" subscriptSizing="dynamic">
+        <mat-icon matPrefix class="text-gray-500 mr-2">search</mat-icon>
+        <input
+          matInput
+          placeholder="Search products..."
+          class="text-gray-900"
+          [ngModel]="store.searchQuery()"
+          (ngModelChange)="store.setSearchQuery($event)"
+        />
+      </mat-form-field>
     </div>
 
     <app-header-actions />

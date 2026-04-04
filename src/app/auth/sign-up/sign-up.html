@@ -1,1 +1,107 @@
-<p>sign-up works!</p>
+<div class="mx-auto max-w-[1200px] py-6 px-4">
+  <app-back-button class="mb-6" [navigateTo]="['/products', 'all']">
+    Continue Shopping
+  </app-back-button>
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Create Account</h1>
+  </div>
+
+  <mat-card class="w-full mb-6">
+    <mat-card-content>
+      <div class="grid grid-cols-2 py-20 px-10 gap-10">
+        <div>
+          <h2 class="text-2xl font-semibold mb-4">Join Our Community</h2>
+          <p class="text-gray-600 mb-6">
+            Create an account to track your orders, save items to your wishlist, and enjoy a faster
+            checkout experience.
+          </p>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div class="bg-blue-100 p-2 rounded-full text-blue-600">
+                <mat-icon>local_shipping</mat-icon>
+              </div>
+              <span>Fast & reliable delivery</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-green-100 p-2 rounded-full text-green-600">
+                <mat-icon>verified_user</mat-icon>
+              </div>
+              <span>Secure payments</span>
+            </div>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name" placeholder="John Doe" />
+            <mat-icon matPrefix class="mr-2 text-gray-500">person</mat-icon>
+            @if (form.controls.name.touched && form.controls.name.errors?.['required']) {
+              <mat-error>Name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="email@example.com" />
+            <mat-icon matPrefix class="mr-2 text-gray-500">email</mat-icon>
+            @if (form.controls.email.touched && form.controls.email.errors?.['required']) {
+              <mat-error>Email is required</mat-error>
+            }
+            @if (form.controls.email.touched && form.controls.email.errors?.['email']) {
+              <mat-error>Please enter a valid email address</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              [type]="passwordState()"
+              placeholder="Min 6 characters"
+            />
+            <mat-icon matPrefix class="mr-2 text-gray-500">lock</mat-icon>
+            <div matSuffix class="px-2">
+              <button
+                type="button"
+                matIconButton
+                (mousedown)="passwordState.set('text')"
+                (mouseup)="passwordState.set('password')"
+                (mouseleave)="passwordState.set('password')"
+              >
+                <mat-icon>{{
+                  passwordState() === 'password' ? 'visibility' : 'visibility_off'
+                }}</mat-icon>
+              </button>
+            </div>
+            @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+              <mat-error>Password is required</mat-error>
+            }
+            @if (form.controls.password.touched && form.controls.password.errors?.['minlength']) {
+              <mat-error>Password must be at least 6 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            class="mt-4 h-12 text-lg font-semibold rounded-lg"
+            [disabled]="form.invalid && form.touched"
+          >
+            Sign Up
+          </button>
+
+          <p class="text-center text-gray-600 mt-4">
+            Already have an account?
+            <a [routerLink]="['/login']" class="text-blue-600 font-semibold hover:underline"
+              >Sign In</a
+            >
+          </p>
+        </form>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

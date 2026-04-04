@@ -13,4 +13,12 @@ export const PAGE_ROUTES: Routes = [
     path: 'cart',
     loadComponent: () => import('./my-cart/my-cart'),
   },
+  {
+    path: 'checkout',
+    loadComponent: () => import('./checkout/checkout'),
+  },
+  {
+    path: 'orders',
+    loadComponent: () => import('./my-orders/my-orders'),
+  },
 ];

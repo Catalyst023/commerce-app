@@ -1,20 +1,42 @@
-<div [formGroup]="form">
+<div [formGroup]="form" class="flex flex-col gap-4">
   <mat-form-field appearance="outline">
-    <mat-label>Username</mat-label>
-    <input matInput #username formControlName="username" type="text" [maxLength]="50" />
-    <mat-hint align="end">{{ username.value.length }} / 50</mat-hint>
+    <mat-label>Email</mat-label>
+    <input matInput #email formControlName="email" type="email" placeholder="email@example.com" />
+    <mat-icon matPrefix class="mr-2 text-gray-500">email</mat-icon>
+    @if (form.controls.email.touched && form.controls.email.errors?.['required']) {
+      <mat-error>Email is required</mat-error>
+    }
+    @if (form.controls.email.touched && form.controls.email.errors?.['email']) {
+      <mat-error>Please enter a valid email address</mat-error>
+    }
   </mat-form-field>
+
   <mat-form-field appearance="outline">
     <mat-label>Password</mat-label>
-    <input matInput #password formControlName="password" [type]="passwordState()" />
+    <input
+      matInput
+      #password
+      formControlName="password"
+      [type]="passwordState()"
+      placeholder="Min 6 characters"
+    />
+    <mat-icon matPrefix class="mr-2 text-gray-500">lock</mat-icon>
     <div matSuffix class="px-2">
       <button
+        type="button"
         matIconButton
-        (keydown)="passwordState.set('text')"
-        (keyup)="passwordState.set('password')"
+        (mousedown)="passwordState.set('text')"
+        (mouseup)="passwordState.set('password')"
+        (mouseleave)="passwordState.set('password')"
       >
         <mat-icon>{{ passwordState() === 'password' ? 'visibility' : 'visibility_off' }}</mat-icon>
       </button>
     </div>
+    @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+      <mat-error>Password is required</mat-error>
+    }
+    @if (form.controls.password.touched && form.controls.password.errors?.['minlength']) {
+      <mat-error>Password must be at least 6 characters</mat-error>
+    }
   </mat-form-field>
 </div>

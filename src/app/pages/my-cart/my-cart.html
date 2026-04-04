@@ -68,9 +68,15 @@
               <span class="text-lg font-bold">{{ store.cartTotal() | currency }}</span>
             </div>
           </div>
-          <button class="w-full" matButton="filled" (click)="checkout()">
+          <button class="w-full" mat-flat-button color="primary" (click)="checkout()">
             Proceed to Checkout
           </button>
+          @if (!authStore.isAuthenticated()) {
+            <p class="text-xs text-orange-600 mt-2 text-center flex items-center justify-center gap-1">
+              <mat-icon class="!w-4 !h-4 !text-[16px]">info</mat-icon>
+              Please login to proceed with checkout
+            </p>
+          }
         </mat-card-content>
       </mat-card>
     </div>

@@ -14,6 +14,17 @@ describe('AddToCartButton', () => {
 
     fixture = TestBed.createComponent(AddToCartButton);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('product', {
+      id: '1',
+      name: 'Mock Product',
+      price: 10,
+      description: 'Mock Description',
+      category: 'Mock Category',
+      imageUrl: 'https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg',
+      rating: 3.9,
+      reviewCount: 120,
+      inStock: true,
+    });
     fixture.detectChanges();
   });
 

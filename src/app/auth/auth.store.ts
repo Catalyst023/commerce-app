@@ -1,6 +1,6 @@
-import { inject } from '@angular/core';
+import { effect, inject } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
+import { patchState, signalStore, withHooks, withMethods, withState } from '@ngrx/signals';
 import { Toaster } from '../services/toaster';
 
 export type User = {
@@ -16,14 +16,16 @@ export type AuthState = {
 };
 
 export type LoginRequest = {
-  username?: string | null;
+  email?: string | null;
   password?: string | null;
 };
 
 export type LoginReqForm = FormGroup<{
-  username: FormControl<string | null | undefined>;
+  email: FormControl<string | null | undefined>;
   password: FormControl<string | null | undefined>;
 }>;
+
+const AUTH_STORAGE_KEY = 'commerce_auth_state';
 
 export const initialAuthState: AuthState = {
   user: null,
@@ -31,27 +33,66 @@ export const initialAuthState: AuthState = {
   token: null,
 };
 
+function loadAuthState(): AuthState {
+  const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+  if (stored) {
+    try {
+      return JSON.parse(stored);
+    } catch (e) {
+      console.error('Failed to parse stored auth state', e);
+    }
+  }
+  return initialAuthState;
+}
+
 export const AuthStore = signalStore(
   {
     providedIn: 'root',
   },
-  withState(initialAuthState as AuthState),
+  withState(loadAuthState()),
   withMethods((store, toaster = inject(Toaster)) => ({
-    login: ({ username, password }: LoginRequest) => {
-      if (username && password) {
+    login: ({ email, password }: LoginRequest) => {
+      if (email && password) {
         const user: User = {
           id: '1',
-          name: 'John Doe',
-          email: username,
+          name: email.split('@')[0], // Mock name from email
+          email: email,
         };
-        patchState(store, { user, isAuthenticated: true });
+        patchState(store, { user, isAuthenticated: true, token: 'mock-token' });
 
         toaster.success('Login successful!');
         return true;
       }
 
-      toaster.success('Login failed!');
+      toaster.error('Login failed!');
       return false;
     },
+    signup: (name: string, email: string) => {
+      const user: User = {
+        id: Math.random().toString(36).substring(7),
+        name,
+        email,
+      };
+      patchState(store, { user, isAuthenticated: true, token: 'mock-token' });
+      toaster.success('Account created successfully!');
+      return true;
+    },
+    logout: () => {
+      patchState(store, initialAuthState);
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      toaster.success('Logged out successfully!');
+    },
   })),
+  withHooks({
+    onInit(store) {
+      effect(() => {
+        const state = {
+          user: store.user(),
+          isAuthenticated: store.isAuthenticated(),
+          token: store.token(),
+        };
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(state));
+      });
+    },
+  }),
 );

@@ -1,0 +1,75 @@
+<div class="mx-auto max-w-[1200px] py-6 px-4">
+  <app-back-button class="mb-6" [navigateTo]="['/products', 'all']">
+    Back to Products
+  </app-back-button>
+
+  <h1 class="text-3xl font-bold mb-6">My Orders</h1>
+
+  @if (store.orders().length > 0) {
+    <div class="flex flex-col gap-6">
+      @for (order of store.orders(); track order.id) {
+        <mat-card>
+          <mat-card-content class="p-6">
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+              <div>
+                <p class="text-sm text-gray-500 mb-1">Order ID</p>
+                <h3 class="text-lg font-bold">{{ order.id }}</h3>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500 mb-1">Date</p>
+                <p class="font-medium">{{ order.date | date: 'mediumDate' }}</p>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500 mb-1">Status</p>
+                <mat-chip-set>
+                  <mat-chip
+                    class="!min-h-[24px]"
+                    [class.bg-blue-100]="order.status === 'processing'"
+                    [class.text-blue-700]="order.status === 'processing'"
+                  >
+                    {{ order.status | titlecase }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500 mb-1">Total Amount</p>
+                <p class="text-lg font-bold text-blue-600">{{ order.total | currency }}</p>
+              </div>
+            </div>
+
+            <mat-divider class="my-4"></mat-divider>
+
+            <div class="flex flex-col gap-4">
+              <h4 class="font-semibold text-gray-700">Items ({{ order.items.length }})</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @for (item of order.items; track item.product.id) {
+                  <div class="flex items-center gap-3 bg-gray-50 p-3 rounded-lg">
+                    <img
+                      [src]="item.product.imageUrl"
+                      [alt]="item.product.name"
+                      class="w-12 h-12 object-cover rounded shadow-sm"
+                    />
+                    <div class="flex-1 min-w-0">
+                      <p class="font-medium text-sm truncate">{{ item.product.name }}</p>
+                      <p class="text-xs text-gray-500">Qty: {{ item.quantity }}</p>
+                    </div>
+                    <p class="font-bold text-sm">{{ item.product.price * item.quantity | currency }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  } @else {
+    <app-empty
+      title="You haven't placed any orders yet"
+      subtitle="Once you place an order, it will appear here for you to track and manage."
+    >
+      <button mat-flat-button color="primary" class="mt-4" [routerLink]="['/products', 'all']">
+        Start Shopping
+      </button>
+    </app-empty>
+  }
+</div>
